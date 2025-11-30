@@ -63,26 +63,5 @@ Catboat-X is a **futuristic autonomous catamaran** designed for clean, sustainab
 
 ---
 
-## 🧠 **System Architecture**
 
-                ┌─────────────────────────────┐
-                │        Catboat-X AI Core     │
-                │  - Sensor Fusion (LiDAR/IMU) │
-                │  - Route Planning (RL Agent) │
-                │  - Object Detection (YOLO)   │
-                └───────────────┬─────────────┘
-                                │
-             ┌──────────────────┴──────────────────┐
-             │                                     │
- ┌───────────────────────────┐       ┌────────────────────────┐
- │  Telemetry Dashboard (UI) │       │   Autonomous Controls   │
- │ React + Tailwind + Vite   │       │  Motor / Rudder System  │
- └───────────────────────────┘       └────────────────────────┘
-             │                                     │
-             └──────────────────┬──────────────────┘
-                                │
-                       ┌────────────────┐
-                       │ Cloud API (BE) │
-                       │  Python + FastAPI  │
-                       └────────────────┘
 
