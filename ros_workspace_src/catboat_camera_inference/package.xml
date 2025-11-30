@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>catboat_camera_inference</name>
+  <version>0.1.0</version>
+  <description>Camera inference nodes for Catboat-X</description>
+  <maintainer email="mazhara94@yahoo.com">Mazhar Ali</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+</package>

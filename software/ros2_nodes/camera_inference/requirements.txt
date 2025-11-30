@@ -1,0 +1,4 @@
+rclpy
+opencv-python
+numpy
+torch

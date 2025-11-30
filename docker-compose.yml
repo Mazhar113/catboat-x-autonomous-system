@@ -1,0 +1,53 @@
+version: '3.8'
+services:
+  ui:
+    build: ./frontend/react_ui
+    container_name: catboat_ui
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  telemetry_bridge:
+    build: ./telemetry_bridge
+    container_name: catboat_telemetry
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    depends_on:
+      - ros_fake_sensors
+
+  fastapi:
+    build: ./backend/fastapi
+    container_name: catboat_fastapi
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    depends_on:
+      - telemetry_bridge
+
+  nodeapi:
+    build: ./backend/nodejs
+    container_name: catboat_nodeapi
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  ros_fake_sensors:
+    build: ./software/ros2_nodes/fake_sensors
+    container_name: ros_fake_sensors
+    restart: unless-stopped
+
+  ros_perception:
+    build: ./software/ros2_nodes/perception
+    container_name: ros_perception
+    restart: unless-stopped
+
+  ros_camera:
+    build: ./software/ros2_nodes/camera_inference
+    container_name: ros_camera
+    restart: unless-stopped
+
+  ros_controller:
+    build: ./software/ros2_nodes/controller
+    container_name: ros_controller
+    restart: unless-stopped

@@ -1,0 +1,38 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+  <model name='catboat_x'>
+    <static>false</static>
+    <link name='hull_link'>
+      <pose>0 0 0 0 0 0</pose>
+      <visual name='hull_vis'>
+        <geometry><box><size>6 2.8 0.6</size></box></geometry>
+      </visual>
+      <collision name='hull_col'>
+        <geometry><box><size>6 2.8 0.6</size></box></geometry>
+      </collision>
+      <!-- Define inertial properties in production -->
+    </link>
+    <!-- Thruster placeholders: implement marine thruster plugin to apply forces/torques -->
+    <link name='thruster_link_left'/>
+    <link name='thruster_link_right'/>
+    <joint name='thruster_joint_left' type='revolute'>
+      <parent>hull_link</parent>
+      <child>thruster_link_left</child>
+    </joint>
+    <joint name='thruster_joint_right' type='revolute'>
+      <parent>hull_link</parent>
+      <child>thruster_link_right</child>
+    </joint>
+    <!-- Plugin block: connect to a ROS plugin that reads /cmd_vel and applies forces based on thrust_curve -->
+    <plugin name='catboat_thruster_plugin' filename='libCatboatThrusterPlugin.so'>
+      <!-- Parameters (illustrative):
+           max_thrust = 200 N per thruster
+           thrust_curve: mapping rpm -> N
+           added_mass, linear_damping_coefs
+      -->
+      <max_thrust>200.0</max_thrust>
+      <thrust_allocation>vector</thrust_allocation>
+      <cmd_topic>/cmd_vel</cmd_topic>
+    </plugin>
+  </model>
+</sdf>

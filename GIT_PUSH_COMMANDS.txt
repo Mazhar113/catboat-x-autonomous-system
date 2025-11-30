@@ -1,0 +1,8 @@
+# Git initialization and push guide
+git init
+git add .
+git commit -m "Initial commit — Catboat-X Autonomous System (full stack)"
+git branch -M main
+# Create a GitHub repo named 'catboat-x-autonomous-system' then run (replace <URL>):
+git remote add origin <URL>
+git push -u origin main

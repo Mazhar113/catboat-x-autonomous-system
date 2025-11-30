@@ -1,0 +1,1 @@
+Refer to docs/wiring_diagram.svg for simplified block diagram. Create detailed cell-level battery schematics before assembly.

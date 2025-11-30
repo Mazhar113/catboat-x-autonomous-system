@@ -1,0 +1,28 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+  <world name='catboat_world'>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <!-- Simple water plane placeholder (visual only) -->
+    <model name='water_plane'>
+      <static>true</static>
+      <link name='link'>
+        <visual name='vis'>
+          <geometry>
+            <plane>
+              <size>200 200</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0 0.3 0.6 1</ambient>
+            <diffuse>0 0.3 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
